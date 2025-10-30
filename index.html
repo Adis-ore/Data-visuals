@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care - Healthcare Dashboard</title>
+    <link rel="stylesheet" href="patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2"/>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Tech.Care</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item"><span>Overview</span></div>
+                <div class="nav-item active"><span>Patients</span></div>
+                <div class="nav-item"><span>Schedule</span></div>
+                <div class="nav-item"><span>Message</span></div>
+                <div class="nav-item"><span>Transactions</span></div>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <h1>Patients</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Jose+Simmons&background=0D8ABC&color=fff" alt="Dr. Jose Simmons">
+                        <div class="user-info">
+                            <div class="user-name">Dr. Jose Simmons</div>
+                            <div class="user-role">General Practitioner</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="diagnosis-section">
+                <div class="card-title">Diagnosis History</div>
+                <div class="diagnosis-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Blood Pressure</div>
+                        <select class="time-period">
+                            <option>Last 6 months</option>
+                            <option>Last 3 months</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container"><canvas id="bloodPressureChart"></canvas></div>
+                    <div class="bp-stats">
+                        <div class="bp-card systolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot systolic"></div>
+                                <span class="bp-label">Systolic</span>
+                            </div>
+                            <div class="bp-value" id="systolicValue">--</div>
+                            <div class="bp-status" id="systolicStatus"><svg width="10" height="5" viewBox="0 0 10 5" fill="none"><path d="M0 5L5 0L10 5" fill="#072635"/></svg><span>Higher than Average</span></div>
+                        </div>
+                        <div class="bp-card diastolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot diastolic"></div>
+                                <span class="bp-label">Diastolic</span>
+                            </div>
+                            <div class="bp-value" id="diastolicValue">--</div>
+                            <div class="bp-status" id="diastolicStatus"><svg width="10" height="5" viewBox="0 0 10 5" fill="none"><path d="M0 0L5 5L10 0" fill="#072635"/></svg><span>Lower than Average</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vital-signs">
+                    <div class="vital-card">
+                        <div class="vital-info"><div class="vital-label">Respiratory Rate</div><div class="vital-value" id="respiratoryRate">-- bpm</div><div class="vital-status" id="respiratoryStatus">Normal</div></div>
+                    </div>
+                    <div class="vital-card">
+                        <div class="vital-info"><div class="vital-label">Temperature</div><div class="vital-value" id="temperature">-- \u00b0F</div><div class="vital-status" id="temperatureStatus">Normal</div></div>
+                    </div>
+                    <div class="vital-card">
+                        <div class="vital-info"><div class="vital-label">Heart Rate</div><div class="vital-value" id="heartRate">-- bpm</div><div class="vital-status" id="heartRateStatus"><span>Lower than Average</span></div></div>
+                    </div>
+                </div>
+            </section>
+            <section class="diagnostic-list">
+                <div class="card-title">Diagnostic List</div>
+                <div class="diagnostic-table-container">
+                    <table class="diagnostic-table">
+                        <thead><tr><th>Problem/Diagnosis</th><th>Description</th><th>Status</th></tr></thead>
+                        <tbody id="diagnosticTableBody"><tr><td colspan="3" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <aside class="patient-sidebar">
+            <div class="patient-profile">
+                <img id="patientPhoto" src="https://ui-avatars.com/api/?name=Jessica+Taylor&background=random" alt="Jessica Taylor" class="patient-photo">
+                <h2 id="patientName">Jessica Taylor</h2>
+            </div>
+            <div class="patient-details">
+                <div class="detail-item"><div class="detail-info"><div class="detail-label">Date Of Birth</div><div class="detail-value" id="patientDOB">August 23, 1996</div></div></div>
+                <div class="detail-item"><div class="detail-info"><div class="detail-label">Gender</div><div class="detail-value" id="patientGender">Female</div></div></div>
+                <div class="detail-item"><div class="detail-info"><div class="detail-label">Contact Info</div><div class="detail-value" id="patientPhone">(415) 555-1234</div></div></div>
+                <div class="detail-item"><div class="detail-info"><div class="detail-label">Emergency Contacts</div><div class="detail-value" id="patientEmergency">(415) 555-5678</div></div></div>
+                <div class="detail-item"><div class="detail-info"><div class="detail-label">Insurance Provider</div><div class="detail-value" id="patientInsurance">Sunrise Health Assurance</div></div></div>
+            </div>
+            <button class="show-all-btn">Show All Information</button>
+            <div class="lab-results"><div class="card-title">Lab Results</div><div class="lab-list" id="labResults"><div class="loading">Loading...</div></div></div>
+        </aside>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="patient.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care - Healthcare Dashboard</title>
+    <link rel="stylesheet" href="patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="patient.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2"/>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Tech.Care</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V9Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Overview</span>
+                </div>
+                <div class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#072635" stroke-width="2"/>
+                        <circle cx="9" cy="7" r="4" stroke="#072635" stroke-width="2"/>
+                        <path d="M23 21V19C23 17.9391 22.5786 16.9217 21.8284 16.1716C21.0783 15.4214 20.0609 15 19 15" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 3C17.0609 3 18.0783 3.42143 18.8284 4.17157C19.5786 4.92172 20 5.93913 20 7C20 8.06087 19.5786 9.07828 18.8284 9.82843C18.0783 10.5786 17.0609 11 16 11" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Patients</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 2V6M8 2V6M3 10H21" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Schedule</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Message</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="15" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 7V5C16 3.89543 15.1046 3 14 3H10C8.89543 3 8 3.89543 8 5V7" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Transactions</span>
+                </div>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <h1>Patients</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="#072635" stroke-width="2"/>
+                            <path d="M12 12L16 16" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Jose+Simmons&background=0D8ABC&color=fff" alt="Dr. Jose Simmons">
+                        <div class="user-info">
+                            <div class="user-name">Dr. Jose Simmons</div>
+                            <div class="user-role">General Practitioner</div>
+                        </div>
+                        <svg class="settings-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="#072635" stroke-width="2"/>
+                            <path d="M14.25 11.25C14.0425 11.715 14.0425 12.285 14.25 12.75L15.75 15.75L12.75 17.25L11.25 14.25C10.785 14.0425 10.215 14.0425 9.75 14.25L6.75 15.75L5.25 12.75L2.25 11.25L3.75 8.25C3.9575 7.785 3.9575 7.215 3.75 6.75L2.25 3.75L5.25 2.25L6.75 5.25C7.215 5.4575 7.785 5.4575 8.25 5.25L11.25 3.75L12.75 6.75L15.75 8.25L14.25 11.25Z" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <svg width="4" height="18" viewBox="0 0 4 18" fill="none">
+                            <circle cx="2" cy="2" r="2" fill="#072635"/>
+                            <circle cx="2" cy="9" r="2" fill="#072635"/>
+                            <circle cx="2" cy="16" r="2" fill="#072635"/>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+            <section class="diagnosis-section">
+                <div class="card-title">Diagnosis History</div>
+                <div class="diagnosis-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Blood Pressure</div>
+                        <select class="time-period">
+                            <option>Last 6 months</option>
+                            <option>Last 3 months</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                    <div class="bp-stats">
+                        <div class="bp-card systolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot systolic"></div>
+                                <span class="bp-label">Systolic</span>
+                            </div>
+                            <div class="bp-value" id="systolicValue">--</div>
+                            <div class="bp-status" id="systolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 5L5 0L10 5" fill="#072635"/>
+                                </svg>
+                                <span>Higher than Average</span>
+                            </div>
+                        </div>
+                        <div class="bp-card diastolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot diastolic"></div>
+                                <span class="bp-label">Diastolic</span>
+                            </div>
+                            <div class="bp-value" id="diastolicValue">--</div>
+                            <div class="bp-status" id="diastolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 0L5 5L10 0" fill="#072635"/>
+                                </svg>
+                                <span>Lower than Average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vital-signs">
+                    <div class="vital-card">
+                        <svg class="vital-icon respiratory" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#E0F3FA"/>
+                            <path d="M35 45C35 45 38 38 48 38C58 38 61 45 61 45M35 51C35 51 38 58 48 58C58 58 61 51 61 51" stroke="#072635" stroke-width="2.5"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Respiratory Rate</div>
+                            <div class="vital-value" id="respiratoryRate">-- bpm</div>
+                            <div class="vital-status" id="respiratoryStatus">Normal</div>
+                        </div>
+                    </div>
+                    <div class="vital-card">
+                        <svg class="vital-icon temperature" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#FFE6E9"/>
+                            <path d="M48 32V52M48 52C50.2091 52 52 53.7909 52 56C52 58.2091 50.2091 60 48 60C45.7909 60 44 58.2091 44 56C44 53.7909 45.7909 52 48 52Z" stroke="#0<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care - Healthcare Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../Application/patient-dashboard-css.css">
+    <script src="../Application/patient-dashboard-js.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2"/>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Tech.Care</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V9Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Overview</span>
+                </div>
+                <div class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#072635" stroke-width="2"/>
+                        <circle cx="9" cy="7" r="4" stroke="#072635" stroke-width="2"/>
+                        <path d="M23 21V19C23 17.9391 22.5786 16.9217 21.8284 16.1716C21.0783 15.4214 20.0609 15 19 15" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 3C17.0609 3 18.0783 3.42143 18.8284 4.17157C19.5786 4.92172 20 5.93913 20 7C20 8.06087 19.5786 9.07828 18.8284 9.82843C18.0783 10.5786 17.0609 11 16 11" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Patients</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 2V6M8 2V6M3 10H21" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Schedule</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Message</span>
+                </div>
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="15" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 7V5C16 3.89543 15.1046 3 14 3H10C8.89543 3 8 3.89543 8 5V7" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Transactions</span>
+                </div>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <h1>Patients</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="#072635" stroke-width="2"/>
+                            <path d="M12 12L16 16" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Jose+Simmons&background=0D8ABC&color=fff" alt="Dr. Jose Simmons">
+                        <div class="user-info">
+                            <div class="user-name">Dr. Jose Simmons</div>
+                            <div class="user-role">General Practitioner</div>
+                        </div>
+                        <svg class="settings-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="#072635" stroke-width="2"/>
+                            <path d="M14.25 11.25C14.0425 11.715 14.0425 12.285 14.25 12.75L15.75 15.75L12.75 17.25L11.25 14.25C10.785 14.0425 10.215 14.0425 9.75 14.25L6.75 15.75L5.25 12.75L2.25 11.25L3.75 8.25C3.9575 7.785 3.9575 7.215 3.75 6.75L2.25 3.75L5.25 2.25L6.75 5.25C7.215 5.4575 7.785 5.4575 8.25 5.25L11.25 3.75L12.75 6.75L15.75 8.25L14.25 11.25Z" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <svg width="4" height="18" viewBox="0 0 4 18" fill="none">
+                            <circle cx="2" cy="2" r="2" fill="#072635"/>
+                            <circle cx="2" cy="9" r="2" fill="#072635"/>
+                            <circle cx="2" cy="16" r="2" fill="#072635"/>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+            <section class="diagnosis-section">
+                <div class="card-title">Diagnosis History</div>
+                <div class="diagnosis-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Blood Pressure</div>
+                        <select class="time-period">
+                            <option>Last 6 months</option>
+                            <option>Last 3 months</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                    <div class="bp-stats">
+                        <div class="bp-card systolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot systolic"></div>
+                                <span class="bp-label">Systolic</span>
+                            </div>
+                            <div class="bp-value" id="systolicValue">--</div>
+                            <div class="bp-status" id="systolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 5L5 0L10 5" fill="#072635"/>
+                                </svg>
+                                <span>Higher than Average</span>
+                            </div>
+                        </div>
+                        <div class="bp-card diastolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot diastolic"></div>
+                                <span class="bp-label">Diastolic</span>
+                            </div>
+                            <div class="bp-value" id="diastolicValue">--</div>
+                            <div class="bp-status" id="diastolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 0L5 5L10 0" fill="#072635"/>
+                                </svg>
+                                <span>Lower than Average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="vital-signs">
+                    <div class="vital-card">
+                        <svg class="vital-icon respiratory" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#E0F3FA"/>
+                            <path d="M35 45C35 45 38 38 48 38C58 38 61 45 61 45M35 51C35 51 38 58 48 58C58 58 61 51 61 51" stroke="#072635" stroke-width="2.5"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Respiratory Rate</div>
+                            <div class="vital-value" id="respiratoryRate">-- bpm</div>
+                            <div class="vital-status" id="respiratoryStatus">Normal</div>
+                        </div>
+                    </div>
+                    <div class="vital-card">
+                        <svg class="vital-icon temperature" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#FFE6E9"/>
+                            <path d="M48 32V52M48 52C50.2091 52 52 53.7909 52 56C52 58.2091 50.2091 60 48 60C45.7909 60 44 58.2091 44 56C44 53.7909 45.7909 52 48 52Z" stroke="#072635" stroke-width="2.5"/>
+                            <rect x="46" y="28" width="4" height="24" fill="#072635"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Temperature</div>
+                            <div class="vital-value" id="temperature">-- \u00b0F</div>
+                            <div class="vital-status" id="temperatureStatus">Normal</div>
+                        </div>
+                    </div>
+                    <div class="vital-card">
+                        <svg class="vital-icon heart-rate" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#FFE6F1"/>
+                            <path d="M48 58L40 48C38 46 36 43 36 40C36 36 38 34 41 34C43 34 45 35 48 38C51 35 53 34 55 34C58 34 60 36 60 40C60 43 58 46 56 48L48 58Z" fill="#E63F8E" stroke="#E63F8E" stroke-width="1.5"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Heart Rate</div>
+                            <div class="vital-value" id="heartRate">-- bpm</div>
+                            <div class="vital-status" id="heartRateStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 0L5 5L10 0" fill="#072635"/>
+                                </svg>
+                                <span>Lower than Average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="diagnostic-list">
+                <div class="card-title">Diagnostic List</div>
+                <div class="diagnostic-table-container">
+                    <table class="diagnostic-table">
+                        <thead>
+                            <tr>
+                                <th>Problem/Diagnosis</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diagnosticTableBody">
+                            <tr>
+                                <td colspan="3" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <aside class="patient-sidebar">
+            <div class="patient-profile">
+                <img id="patientPhoto" src="https://ui-avatars.com/api/?name=Jessica+Taylor&background=random" alt="Jessica Taylor" class="patient-photo">
+                <h2 id="patientName">Jessica Taylor</h2>
+            </div>
+            <div class="patient-details">
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M15 19H27M15 23H27M15 15H27V27H15V15Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Date Of Birth</div>
+                        <div class="detail-value" id="patientDOB">August 23, 1996</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M21 28C24.866 28 28 24.866 28 21C28 17.134 24.866 14 21 14C17.134 14 14 17.134 14 21C14 24.866 17.134 28 21 28Z" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M21 17V21L24 24" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Gender</div>
+                        <div class="detail-value" id="patientGender">Female</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M28 16L21 23L14 16" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M14 16H28V26H14V16Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Contact Info</div>
+                        <div class="detail-value" id="patientPhone">(415) 555-1234</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M28 16L21 23L14 16" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M14 16H28V26H14V16Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Emergency Contacts</div>
+                        <div class="detail-value" id="patientEmergency">(415) 555-5678</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M21 14V21L26 24" stroke="#072635" stroke-width="1.5"/>
+                        <circle cx="21" cy="21" r="7" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Insurance Provider</div>
+                        <div class="detail-value" id="patientInsurance">Sunrise Health Assurance</div>
+                    </div>
+                </div>
+            </div>
+            <button class="show-all-btn">Show All Information</button>
+            <div class="lab-results">
+                <div class="card-title">Lab Results</div>
+                <div class="lab-list" id="labResults">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care - Healthcare Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../Application/patient.css">
+      <script src="../Application/patient.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white"/>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2"/>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Tech.Care</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V9Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Overview</span>
+                </div>
+                
+                <div class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#072635" stroke-width="2"/>
+                        <circle cx="9" cy="7" r="4" stroke="#072635" stroke-width="2"/>
+                        <path d="M23 21V19C23 17.9391 22.5786 16.9217 21.8284 16.1716C21.0783 15.4214 20.0609 15 19 15" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 3C17.0609 3 18.0783 3.42143 18.8284 4.17157C19.5786 4.92172 20 5.93913 20 7C20 8.06087 19.5786 9.07828 18.8284 9.82843C18.0783 10.5786 17.0609 11 16 11" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Patients</span>
+                </div>
+                
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 2V6M8 2V6M3 10H21" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Schedule</span>
+                </div>
+                
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Message</span>
+                </div>
+                
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="15" rx="2" stroke="#072635" stroke-width="2"/>
+                        <path d="M16 7V5C16 3.89543 15.1046 3 14 3H10C8.89543 3 8 3.89543 8 5V7" stroke="#072635" stroke-width="2"/>
+                    </svg>
+                    <span>Transactions</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Patients</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="#072635" stroke-width="2"/>
+                            <path d="M12 12L16 16" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Jose+Simmons&background=0D8ABC&color=fff" alt="Dr. Jose Simmons">
+                        <div class="user-info">
+                            <div class="user-name">Dr. Jose Simmons</div>
+                            <div class="user-role">General Practitioner</div>
+                        </div>
+                        <svg class="settings-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M9 11.25C10.2426 11.25 11.25 10.2426 11.25 9C11.25 7.75736 10.2426 6.75 9 6.75C7.75736 6.75 6.75 7.75736 6.75 9C6.75 10.2426 7.75736 11.25 9 11.25Z" stroke="#072635" stroke-width="2"/>
+                            <path d="M14.25 11.25C14.0425 11.715 14.0425 12.285 14.25 12.75L15.75 15.75L12.75 17.25L11.25 14.25C10.785 14.0425 10.215 14.0425 9.75 14.25L6.75 15.75L5.25 12.75L2.25 11.25L3.75 8.25C3.9575 7.785 3.9575 7.215 3.75 6.75L2.25 3.75L5.25 2.25L6.75 5.25C7.215 5.4575 7.785 5.4575 8.25 5.25L11.25 3.75L12.75 6.75L15.75 8.25L14.25 11.25Z" stroke="#072635" stroke-width="2"/>
+                        </svg>
+                        <svg width="4" height="18" viewBox="0 0 4 18" fill="none">
+                            <circle cx="2" cy="2" r="2" fill="#072635"/>
+                            <circle cx="2" cy="9" r="2" fill="#072635"/>
+                            <circle cx="2" cy="16" r="2" fill="#072635"/>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Diagnosis History -->
+            <section class="diagnosis-section">
+                <div class="card-title">Diagnosis History</div>
+                
+                <div class="diagnosis-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Blood Pressure</div>
+                        <select class="time-period">
+                            <option>Last 6 months</option>
+                            <option>Last 3 months</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                    
+                    <div class="bp-stats">
+                        <div class="bp-card systolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot systolic"></div>
+                                <span class="bp-label">Systolic</span>
+                            </div>
+                            <div class="bp-value" id="systolicValue">--</div>
+                            <div class="bp-status" id="systolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 5L5 0L10 5" fill="#072635"/>
+                                </svg>
+                                <span>Higher than Average</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bp-card diastolic-card">
+                            <div class="bp-indicator-wrapper">
+                                <div class="bp-dot diastolic"></div>
+                                <span class="bp-label">Diastolic</span>
+                            </div>
+                            <div class="bp-value" id="diastolicValue">--</div>
+                            <div class="bp-status" id="diastolicStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 0L5 5L10 0" fill="#072635"/>
+                                </svg>
+                                <span>Lower than Average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vital Signs -->
+                <div class="vital-signs">
+                    <div class="vital-card">
+                        <svg class="vital-icon respiratory" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#E0F3FA"/>
+                            <path d="M35 45C35 45 38 38 48 38C58 38 61 45 61 45M35 51C35 51 38 58 48 58C58 58 61 51 61 51" stroke="#072635" stroke-width="2.5"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Respiratory Rate</div>
+                            <div class="vital-value" id="respiratoryRate">-- bpm</div>
+                            <div class="vital-status" id="respiratoryStatus">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card">
+                        <svg class="vital-icon temperature" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#FFE6E9"/>
+                            <path d="M48 32V52M48 52C50.2091 52 52 53.7909 52 56C52 58.2091 50.2091 60 48 60C45.7909 60 44 58.2091 44 56C44 53.7909 45.7909 52 48 52Z" stroke="#072635" stroke-width="2.5"/>
+                            <rect x="46" y="28" width="4" height="24" fill="#072635"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Temperature</div>
+                            <div class="vital-value" id="temperature">-- °F</div>
+                            <div class="vital-status" id="temperatureStatus">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="vital-card">
+                        <svg class="vital-icon heart-rate" width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="48" fill="#FFE6F1"/>
+                            <path d="M48 58L40 48C38 46 36 43 36 40C36 36 38 34 41 34C43 34 45 35 48 38C51 35 53 34 55 34C58 34 60 36 60 40C60 43 58 46 56 48L48 58Z" fill="#E63F8E" stroke="#E63F8E" stroke-width="1.5"/>
+                        </svg>
+                        <div class="vital-info">
+                            <div class="vital-label">Heart Rate</div>
+                            <div class="vital-value" id="heartRate">-- bpm</div>
+                            <div class="vital-status" id="heartRateStatus">
+                                <svg width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                    <path d="M0 0L5 5L10 0" fill="#072635"/>
+                                </svg>
+                                <span>Lower than Average</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diagnostic List -->
+            <section class="diagnostic-list">
+                <div class="card-title">Diagnostic List</div>
+                <div class="diagnostic-table-container">
+                    <table class="diagnostic-table">
+                        <thead>
+                            <tr>
+                                <th>Problem/Diagnosis</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diagnosticTableBody">
+                            <tr>
+                                <td colspan="3" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar - Patient Info -->
+        <aside class="patient-sidebar">
+            <div class="patient-profile">
+                <img id="patientPhoto" src="https://ui-avatars.com/api/?name=Jessica+Taylor&background=random" alt="Jessica Taylor" class="patient-photo">
+                <h2 id="patientName">Jessica Taylor</h2>
+            </div>
+
+            <div class="patient-details">
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M15 19H27M15 23H27M15 15H27V27H15V15Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Date Of Birth</div>
+                        <div class="detail-value" id="patientDOB">August 23, 1996</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M21 28C24.866 28 28 24.866 28 21C28 17.134 24.866 14 21 14C17.134 14 14 17.134 14 21C14 24.866 17.134 28 21 28Z" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M21 17V21L24 24" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Gender</div>
+                        <div class="detail-value" id="patientGender">Female</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M28 16L21 23L14 16" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M14 16H28V26H14V16Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Contact Info</div>
+                        <div class="detail-value" id="patientPhone">(415) 555-1234</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M28 16L21 23L14 16" stroke="#072635" stroke-width="1.5"/>
+                        <path d="M14 16H28V26H14V16Z" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Emergency Contacts</div>
+                        <div class="detail-value" id="patientEmergency">(415) 555-5678</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <svg class="detail-icon" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="21" fill="#F6F7F8"/>
+                        <path d="M21 14V21L26 24" stroke="#072635" stroke-width="1.5"/>
+                        <circle cx="21" cy="21" r="7" stroke="#072635" stroke-width="1.5"/>
+                    </svg>
+                    <div class="detail-info">
+                        <div class="detail-label">Insurance Provider</div>
+                        <div class="detail-value" id="patientInsurance">Sunrise Health Assurance</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="show-all-btn">Show All Information</button>
+
+            <!-- Lab Results -->
+            <div class="lab-results">
+                <div class="card-title">Lab Results</div>
+                <div class="lab-list" id="labResults">
+                    <div class="loading">Loading...</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
